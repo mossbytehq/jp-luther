@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>J.P. Luther Co. homepage redesign concept | MossByte Agency</title>
+    <meta name="description" content="Independent homepage redesign concept by MossByte Agency for a Masonic lodge supplier in Berlin, Wisconsin. Not the official J.P. Luther website." />
+    <!-- A demo of someone else's business should not compete with it in search. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#160c38" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600;700&family=Playball&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+      if (window.tailwind) tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: { 700: '#4a2f96', 800: '#34207a', 900: '#21134f', 950: '#160c38' },
+              ivory: { 50: '#fdfaf3', 100: '#f7f1e3', 200: '#ede4cf', 300: '#d9cdb0' },
+              gold: { 300: '#d9c08c', 400: '#c3a266', 500: '#a98645', 700: '#73561f' },
+              burgundy: { 700: '#7a2636', 800: '#611c2a' },
+              ink: '#232733',
+              muted: '#5c5a54',
+            },
+            fontFamily: {
+              serif: ['"Libre Caslon Text"', 'Georgia', 'serif'],
+              sans: ['"Libre Franklin"', 'system-ui', 'sans-serif'],
+              script: ['Playball', 'cursive'],
+            },
+            borderRadius: { DEFAULT: '2px' },
+          },
+        },
+      }
+    </script>
+    <style>
+      html { background: #fdfaf3; }
+      /* Held back until the Tailwind CDN has generated styles (see src/main.tsx). */
+      #root { opacity: 0; }
+      .ready #root { opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This homepage concept needs JavaScript. The official J.P. Luther Co. website is https://jpluther.com/</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
