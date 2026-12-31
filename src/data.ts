@@ -15,7 +15,6 @@ export const OFFICIAL_SITE = 'https://jpluther.com/'
 export const CONTACT = {
   tollFree: '800-558-8292',
   local: '920-361-1555',
-  fax: '800-842-9357',
   email: 'jpluther@jpluther.com',
   ordersEmail: 'orders@jpluther.com',
   street: '173 S. Pearl St.',
@@ -54,6 +53,8 @@ export const categoryName = (id: CategoryId) => CATEGORIES.find((c) => c.id === 
 export interface ProductOption {
   label: string
   values: string[]
+  /** Catalogue charges per unit ordered, by value. Included in the sample subtotal. */
+  charges?: Record<string, number>
 }
 
 export interface Personalization {
@@ -92,7 +93,7 @@ export const PRODUCTS: Product[] = [
     item: 'BL-14-1', name: 'Leather officer apron', category: 'aprons', price: 95, unit: 'each', page: 6, art: 'apronOfficer',
     summary: 'White leather with royal blue moiré borders and a chain-stitched emblem of office.',
     details: ['Royal blue satin lining', '1½" royal blue moiré borders', 'Royal blue rayon cord and tassels', 'All-Seeing Eye on the flap'],
-    options: [{ label: 'Office', values: OFFICES }, { label: 'Wreath around emblem', values: ['No wreath', 'Small wreath (WSW)', 'Large wreath (WLW)'] }],
+    options: [{ label: 'Office', values: OFFICES }, { label: 'Wreath around emblem', values: ['No wreath', 'Small wreath (WSW)', 'Large wreath (WLW)'], charges: { 'Small wreath (WSW)': 25, 'Large wreath (WLW)': 35 } }],
     personalization: { label: 'Lodge number', hint: 'Can take the place of the All-Seeing Eye.' },
     keywords: 'master warden deacon steward secretary treasurer chaplain tyler blue lodge',
   },
@@ -100,7 +101,7 @@ export const PRODUCTS: Product[] = [
     item: '678-1', name: 'Officer jewel, 3"', category: 'jewels', price: 40, unit: 'each', page: 39, art: 'jewelSquare',
     summary: 'Single Blue Lodge officer’s jewel in a bright Silv-X finish.',
     details: ['3" size', 'Bright Silv-X finish', 'Gold plating available at $5 per jewel'],
-    options: [{ label: 'Office', values: OFFICES }, { label: 'Finish', values: ['Silv-X', 'Gold plated'] }],
+    options: [{ label: 'Office', values: OFFICES }, { label: 'Finish', values: ['Silv-X', 'Gold plated'], charges: { 'Gold plated': 5 } }],
     keywords: 'silver square level plumb master warden blue lodge',
   },
   {
@@ -142,7 +143,7 @@ export const PRODUCTS: Product[] = [
     item: '190-E', name: 'Engraved name badge', category: 'accessories', price: 11, unit: 'each', page: 13, art: 'badge',
     summary: 'Name badge engraved with the wearer’s name, lodge and emblem.',
     details: ['1¼" × 3"', 'Engraved emblem', 'Magnetic back adds $2'],
-    options: [{ label: 'Color', values: ['Blue', 'Black', 'Purple', 'Red', 'White', 'Silver', 'Gold'] }, { label: 'Back', values: ['Pocket insert', 'Magnetic', 'Clutch and post', 'Safety pin'] }],
+    options: [{ label: 'Color', values: ['Blue', 'Black', 'Purple', 'Red', 'White', 'Silver', 'Gold'] }, { label: 'Back', values: ['Pocket insert', 'Magnetic', 'Clutch and post', 'Safety pin'], charges: { Magnetic: 2 } }],
     personalization: { label: 'Badge text', hint: 'Name, lodge name and number, and title.', required: true },
     keywords: 'name tag engraving pin',
   },
@@ -183,8 +184,9 @@ export const PRODUCTS: Product[] = [
   {
     item: '678-1-11', name: 'Officer jewel set of 11, 3"', category: 'jewels', price: 400, unit: 'per set', page: 39, art: 'jewelSet',
     summary: 'A full set of eleven Blue Lodge officers’ jewels.',
-    details: ['Eleven 3" jewels', 'Bright Silv-X finish', '4" set listed as 678-2-11'],
-    options: [{ label: 'Finish', values: ['Silv-X', 'Gold plated'] }],
+    details: ['Eleven 3" jewels', 'Bright Silv-X finish', 'Gold plating at $5 per jewel, $55 for the set', '4" set listed as 678-2-11'],
+    // $5 per jewel, eleven jewels in the set
+    options: [{ label: 'Finish', values: ['Silv-X', 'Gold plated'], charges: { 'Gold plated': 55 } }],
     keywords: 'new lodge blue lodge silver',
   },
   {
@@ -335,7 +337,12 @@ export interface Line {
   note: string
 }
 
-/** Embroidered linings are the one sample whose listed price depends on the text. */
+/** Listed charges for the chosen options, per unit. */
+export const optionCharges = (p: Product, options: Record<string, string>) =>
+  (p.options ?? []).reduce((sum, o) => sum + (o.charges?.[options[o.label]] ?? 0), 0)
+
+/** Price per unit including listed option charges. Lettering, engraving and stamping are
+    left to staff, except flap linings, whose listed price is set by the number of lines. */
 export function unitPrice(line: Line): number | null {
   const p = findProduct(line.item)
   if (!p) return null
@@ -343,5 +350,5 @@ export function unitPrice(line: Line): number | null {
     const n = line.note.split('\n').filter((l) => l.trim()).length
     return n >= 4 ? 30 : n >= 2 ? 25 : 20
   }
-  return p.price
+  return p.price === null ? null : p.price + optionCharges(p, line.options)
 }

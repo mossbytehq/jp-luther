@@ -15,9 +15,13 @@ const linePrice = (l: Line) => { const p = unitPrice(l); return p === null ? 'Qu
 
 function LineDetails({ line }: { line: Line }) {
   const opts = Object.entries(line.options).filter(([, v]) => v)
+  const charge = (label: string, value: string) => {
+    const c = findProduct(line.item)?.options?.find((o) => o.label === label)?.charges?.[value]
+    return c ? ` (+${money(c)} each)` : ''
+  }
   return (
     <>
-      {opts.length > 0 && <p className="text-sm text-muted">{opts.map(([k, v]) => `${k}: ${v}`).join('; ')}</p>}
+      {opts.length > 0 && <p className="text-sm text-muted">{opts.map(([k, v]) => `${k}: ${v}${charge(k, v)}`).join('; ')}</p>}
       {line.note && <p className="mt-1 whitespace-pre-line break-words border-l-2 border-gold-400 pl-2 text-sm">{line.note}</p>}
     </>
   )
@@ -26,7 +30,7 @@ function LineDetails({ line }: { line: Line }) {
 const Totals = ({ lines }: { lines: Line[] }) => (
   <div className="text-right">
     <p className="font-semibold text-brand-900">Sample subtotal <span className="ml-3 text-xl tabular-nums">{money(subtotal(lines))}</span></p>
-    <p className="mt-1 text-sm text-muted">{hasQuotes(lines) && 'Items marked Quote are not included. '}Personalization, shipping and any tax are confirmed by staff.</p>
+    <p className="mt-1 text-sm text-muted">{hasQuotes(lines) && 'Items marked Quote are not included. '}Includes listed option charges. Added lettering, engraving, stamping, shipping and tax are not included; staff confirm those.</p>
   </div>
 )
 

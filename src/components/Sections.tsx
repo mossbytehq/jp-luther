@@ -146,7 +146,6 @@ export function CustomOrders({ onAdd, onOpen }: { onAdd: (p: Product, qty: numbe
 export function About() {
   const rows: [string, ReactNode][] = [
     ['Telephone', <><a className={link} href={tel(CONTACT.tollFree)}>{CONTACT.tollFree}</a> toll free<br /><a className={link} href={tel(CONTACT.local)}>{CONTACT.local}</a> local</>],
-    ['Fax', CONTACT.fax],
     ['Email', <><a className={link} href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br /><a className={link} href={`mailto:${CONTACT.ordersEmail}`}>{CONTACT.ordersEmail}</a> for orders</>],
     ['Visit or ship to', <>{CONTACT.street}, {CONTACT.city}</>],
     ['Mail', <>{CONTACT.mailing}, {CONTACT.city}</>],
@@ -162,7 +161,7 @@ export function About() {
         </div>
         <div className="mt-10 border-l-4 border-gold-500 bg-ivory-100 p-6">
           <h3 className="font-serif text-2xl text-brand-900">2026–2027 catalogue and order form</h3>
-          <p className="mt-2 leading-relaxed">Prefer paper? Both documents are still here, and mail, fax, email and telephone orders work as they always have.</p>
+          <p className="mt-2 leading-relaxed">Prefer paper? Both documents are still here, and mail, email and telephone orders work as they always have.</p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <a href={CATALOGUE_PDF} target="_blank" rel="noreferrer" className={`${btn.base} ${btn.primary}`}><Icon name="download" />Catalogue (PDF)</a>
             <a href={ORDER_FORM_PDF} target="_blank" rel="noreferrer" className={`${btn.base} ${btn.outline}`}><Icon name="download" />Order form (PDF)</a>

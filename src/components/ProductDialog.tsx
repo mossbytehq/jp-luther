@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { cataloguePage, categoryName, money, type Product } from '../data'
+import { cataloguePage, categoryName, money, optionCharges, type Product } from '../data'
 import { Art } from '../art'
 import { Icon, Modal, QtyInput, btn, field, link } from './ui'
 
@@ -13,7 +13,9 @@ interface Props {
 export function ProductDialog({ open, product: p, onClose, onAdd }: Props) {
   const min = p.minQty ?? 1
   const [qty, setQty] = useState(min)
+  const [chosen, setChosen] = useState<Record<string, string>>({})
   const special = p.price === null
+  const extra = optionCharges(p, chosen)
 
   return (
     <Modal open={open} label={p.name} onClose={onClose} className="m-auto max-h-[94dvh] w-[min(60rem,calc(100vw-1.5rem))] max-w-none overflow-y-auto rounded bg-ivory-50">
@@ -36,7 +38,7 @@ export function ProductDialog({ open, product: p, onClose, onAdd }: Props) {
         >
           {!special && <p className="pr-12 text-sm text-muted">No. {p.item}. {categoryName(p.category)}</p>}
           <h2 className="mt-1 pr-12 font-serif text-3xl leading-tight text-brand-900">{p.name}</h2>
-          {!special && <p className="mt-3"><span className="text-2xl font-semibold tabular-nums text-brand-900">{money(p.price!)}</span> <span className="text-muted">{p.unit}, sample price</span></p>}
+          {!special && <p className="mt-3"><span className="text-2xl font-semibold tabular-nums text-brand-900">{money(p.price! + extra)}</span> <span className="text-muted">{p.unit}, sample price{extra > 0 && `, including ${money(extra)} for options`}</span></p>}
           <p className="mt-3 leading-relaxed">{p.summary}</p>
           <ul className="mt-4 list-disc space-y-1 pl-5 text-[0.95rem] marker:text-gold-500">{p.details.map((d) => <li key={d}>{d}</li>)}</ul>
           {p.page && <p className="mt-4"><a className={link} href={cataloguePage(p.page)} target="_blank" rel="noreferrer">See it on catalogue page {p.page} (PDF)</a></p>}
@@ -45,9 +47,9 @@ export function ProductDialog({ open, product: p, onClose, onAdd }: Props) {
             {p.options?.map((o) => (
               <label key={o.label} className="block font-semibold text-brand-900">
                 {o.label}
-                <select name={o.label} required defaultValue="" className={`${field} mt-1.5 font-normal`}>
+                <select name={o.label} required value={chosen[o.label] ?? ''} onChange={(e) => setChosen({ ...chosen, [o.label]: e.target.value })} className={`${field} mt-1.5 font-normal`}>
                   <option value="" disabled>Choose…</option>
-                  {o.values.map((v) => <option key={v}>{v}</option>)}
+                  {o.values.map((v) => <option key={v} value={v}>{v}{o.charges?.[v] ? ` (+${money(o.charges[v])})` : ''}</option>)}
                 </select>
               </label>
             ))}

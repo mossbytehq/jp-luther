@@ -36,7 +36,7 @@ Item numbers, prices and page references were transcribed from the 2026–2027 c
 
 Points to confirm with J.P. Luther:
 
-- **Fax number.** The website says 877-814-2266 and the catalogue says 800-842-9357. This page uses the catalogue's number.
+- **Fax number.** The website and the catalogue give different numbers, so this page shows none. Add it back once J.P. Luther confirms it.
 - **Founding year.** The website, catalogue cover and order form say 1902. The logo on the catalogue's terms page says 1920. This page uses 1902.
 - **Phone.** The website gives 920-361-1555 and the catalogue also gives 800-558-8292. This page shows both.
 
